@@ -4,7 +4,7 @@ Welcome to the OREMO codebase! Since we are using GitHub for collaboration, here
 
 ---
 
-## 🚨 INITIAL SETUP (Do this once)
+## INITIAL SETUP (Do this once)
 
 ### 1. Install Required Software
 *   **VS Code:** [Download here](https://code.visualstudio.com/)
@@ -49,7 +49,7 @@ Open your browser and go to: **`localhost/OREMO`** (or whatever you named the fo
 
 ---
 
-## 🌿 HOW TO WORK ON THE CODE (GIT WORKFLOW)
+## HOW TO WORK ON THE CODE (GIT WORKFLOW)
 
 **⚠️ RULE #1:** NEVER work directly on the `main` branch. If you push broken code to `main`, everyone's app breaks. Always create your own branch.
 
