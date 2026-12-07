@@ -1,111 +1,89 @@
-OREMO - Developer Setup & Git Guide
+# OREMO - Developer Setup & Git Guide
 
 Welcome to the OREMO codebase! Since we are using GitHub for collaboration, here is a quick, beginner-friendly guide on how to get the project running on your computer and how to safely make changes without breaking anyone else's code.
 
-INITIAL SETUP (Do this once)
+---
 
-Install Required Software
+## 🚨 INITIAL SETUP (Do this once)
 
-VS Code (Download here: https://code.visualstudio.com/)
+### 1. Install Required Software
+*   **VS Code:** [Download here](https://code.visualstudio.com/)
+*   **Laragon:** [Download here](https://laragon.org/) (Used for running PHP and MySQL)
+*   **Git:** [Download here](https://git-scm.com/) (Required for VS Code to talk to GitHub)
 
-Laragon (Download here: https://laragon.org/) (Used for running PHP and MySQL)
+### 2. Clone the Repository
+1. Open Laragon and click **Start All**.
+2. Click the **Root** button in Laragon (this opens your `C:\laragon\www` folder).
+3. Open VS Code.
+4. Press `Ctrl + Shift + P` (Command Palette), type **`Git: Clone`**, and hit Enter.
+5. Paste this repository link: `https://github.com/Flintsey/oremo`
+6. Save it inside your `C:\laragon\www` folder.
+7. Open the cloned folder in VS Code.
 
-Git (Download here: https://git-scm.com/) (Required for VS Code to talk to GitHub)
+### 3. Setup the Database
+1. Open Laragon and click **Database** (this opens HeidiSQL).
+2. Connect and **right-click** on the left sidebar -> **Create new** -> **Database**. Name it exactly: **`oremo_db`**
+3. Click on `oremo_db`, open the **Query** tab, and paste this SQL to create the tables:
 
-Clone the Repository
-
-Open Laragon and click Start All.
-
-Click the Root button in Laragon (this opens your C:\laragon\www folder).
-
-Open VS Code.
-
-Press Ctrl + Shift + P (Command Palette), type Git: Clone, and hit Enter.
-
-Paste this repository link: [https://github.com/Flintsey/oremo](https://github.com/Flintsey/oremo)
-
-Save it inside your C:\laragon\www folder.
-
-Open the cloned folder in VS Code.
-
-Setup the Database
-
-Open Laragon and click Database (this opens HeidiSQL).
-
-Connect and right-click on the left sidebar -> Create new -> Database. Name it exactly: oremo_db
-
-Click on oremo_db, open the Query tab, and paste this SQL to create the tables:
-
+```sql
 CREATE TABLE admins (
-id INT AUTO_INCREMENT PRIMARY KEY,
-username VARCHAR(50) NOT NULL UNIQUE,
-password VARCHAR(255) NOT NULL
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE memos (
-id INT AUTO_INCREMENT PRIMARY KEY,
-title VARCHAR(255) NOT NULL,
-target_college VARCHAR(100) NOT NULL,
-target_year VARCHAR(50) NOT NULL,
-file_path VARCHAR(255) NULL,
-date_uploaded TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    target_college VARCHAR(100) NOT NULL,
+    target_year VARCHAR(50) NOT NULL,
+    file_path VARCHAR(255) NULL,
+    date_uploaded TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+```
 
-Hit the Run (Play) button.
+4. Hit the **Run (Play)** button.
 
-Test the App
-Open your browser and go to: localhost/OREMO (or whatever you named the folder). You should see the dark mode OREMO site!
+### 4. Test the App
+Open your browser and go to: **`localhost/OREMO`** (or whatever you named the folder). You should see the dark mode OREMO site!
 
-HOW TO WORK ON THE CODE (GIT WORKFLOW)
+---
 
-RULE 1: NEVER work directly on the main branch. If you push broken code to main, everyone's app breaks. Always create your own branch.
+## 🌿 HOW TO WORK ON THE CODE (GIT WORKFLOW)
 
-Step 1: Pull the latest code
+**⚠️ RULE #1:** NEVER work directly on the `main` branch. If you push broken code to `main`, everyone's app breaks. Always create your own branch.
+
+### Step 1: Pull the latest code
 Before you start working, make sure you have the latest version:
+*   Open the **Source Control** tab in VS Code.
+*   Click the **"..."** menu at the top right of that panel.
+*   Click **Pull** (or click the little refresh arrow at the bottom left of VS Code).
 
-Open the Source Control tab in VS Code.
+### Step 2: Create a new branch
+*   Click on the branch name at the bottom left of VS Code (it probably says `main`).
+*   Click **"Create new branch"**.
+*   Name it based on what you are doing (e.g., `frontend-css`, `backend-upload`, `fix-search`).
 
-Click the "..." menu at the top right of that panel.
-
-Click Pull (or click the little refresh arrow at the bottom left of VS Code).
-
-Step 2: Create a new branch
-
-Click on the branch name at the bottom left of VS Code (it probably says main).
-
-Click "Create new branch".
-
-Name it based on what you are doing (e.g., frontend-css, backend-upload, fix-search).
-
-Step 3: Make your changes
+### Step 3: Make your changes
 Write your code, save your files.
 
-Step 4: Commit your changes
+### Step 4: Commit your changes
+*   Go to the **Source Control** tab.
+*   You will see a list of files you changed.
+*   Type a short message describing what you did (e.g., "Fixed mobile button alignment").
+*   Click the **Checkmark (Commit)** button.
 
-Go to the Source Control tab.
+### Step 5: Push your branch to GitHub
+*   Click the blue **"Publish Branch"** button.
+*   VS Code will upload your branch to GitHub.
 
-You will see a list of files you changed.
+### Step 6: Create a Pull Request (PR)
+*   Go to the GitHub repository in your browser.
+*   You will see a yellow bar saying "Your branch had recent pushes" with a green **"Compare & pull request"** button. Click it.
+*   Add a title and description of what you changed, and click **"Create pull request"**.
+*   **Tell the Team Lead to review it.** Once they approve, they will merge your code into `main`.
 
-Type a short message describing what you did (e.g., "Fixed mobile button alignment").
-
-Click the Checkmark (Commit) button.
-
-Step 5: Push your branch to GitHub
-
-Click the blue "Publish Branch" button.
-
-VS Code will upload your branch to GitHub.
-
-Step 6: Create a Pull Request (PR)
-
-Go to the GitHub repository in your browser.
-
-You will see a yellow bar saying "Your branch had recent pushes" with a green "Compare & pull request" button. Click it.
-
-Add a title and description of what you changed, and click "Create pull request".
-
-Tell the Team Lead to review it. Once they approves, they will merge your code into main.
-
-Step 7: Clean up
-Once your code is merged, switch back to main in VS Code (bottom left corner), click Pull to get the latest code, and delete your old branch.
-
+### Step 7: Clean up
+*   Once your code is merged, switch back to `main` in VS Code (bottom left corner).
+*   Click **Pull** to get the latest code.
+*   Delete your old branch.
