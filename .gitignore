@@ -1,0 +1,8 @@
+# Ignore uploaded files (user data)
+uploads/*
+!uploads/.gitkeep
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+*.log
