@@ -43,10 +43,13 @@ $memos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <select id="filter-year">
                     <option value="">-- Select Year --</option>
                     <option value="All">All Year Levels</option>
+                    <option value="Grade 11">Grade 11</option>
+                    <option value="Grade 12">Grade 12</option>
                     <option value="1st Year">1st Year</option>
                     <option value="2nd Year">2nd Year</option>
                     <option value="3rd Year">3rd Year</option>
                     <option value="4th Year">4th Year</option>
+
                 </select>
             </div>
         </div>
@@ -84,6 +87,10 @@ $memos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <span class="tag"><?= htmlspecialchars($memo['target_college']) ?></span>
                             <span class="tag"><?= htmlspecialchars($memo['target_year']) ?></span>
                         </div>
+
+                        <?php if (!empty(trim($memo['description'] ?? ''))): ?>
+                            <p class="memo-description"><?= htmlspecialchars($memo['description'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <?php endif; ?>
 
                         <?php if ($attachmentUrl !== '' && in_array($attachmentExtension, ['jpg', 'jpeg', 'png'], true)): ?>
                             <a class="memo-image-link" href="<?= htmlspecialchars($attachmentUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">

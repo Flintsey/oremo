@@ -24,6 +24,10 @@ document.addEventListener("DOMContentLoaded", function() {
             return true;
         }
 
+        if (card.dataset.effectType === "none") {
+            return false;
+        }
+
         if (card.dataset.effectType !== "dated") {
             return false;
         }
@@ -66,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const year = studentYear.value;
         const searchText = searchInput.value.toLowerCase().trim(); // .trim() removes extra spaces
         const now = Date.now();
-        const profileSelected = college !== "" && year !== "";
+        const profileSelected = college !== "" && college !== "All" && year !== "";
         let isAffected = false;
 
         memoCards.forEach(card => {
@@ -101,7 +105,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
 
         // Update the Banner
-        if (college === "" || year === "") {
+        if (!profileSelected) {
             statusBanner.style.display = "none";
         } else {
             statusBanner.style.display = "block";

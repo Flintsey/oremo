@@ -35,11 +35,12 @@ CREATE TABLE admins (
 CREATE TABLE memos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
+    description TEXT NULL,
     target_college VARCHAR(100) NOT NULL,
     target_year VARCHAR(50) NOT NULL,
     file_path VARCHAR(255) NULL,
     admin_id INT NULL,
-    effect_type ENUM('dated', 'indefinite') NOT NULL DEFAULT 'indefinite',
+    effect_type ENUM('dated', 'indefinite', 'none') NOT NULL DEFAULT 'indefinite',
     effect_start DATETIME NULL,
     effect_end DATETIME NULL,
     is_active TINYINT(1) NOT NULL DEFAULT 1,
@@ -65,13 +66,26 @@ If your existing `memos` table already has `admin_id` but does not have the effe
 
 ```sql
 ALTER TABLE memos
-    ADD COLUMN effect_type ENUM('dated', 'indefinite') NOT NULL DEFAULT 'indefinite',
+    ADD COLUMN effect_type ENUM('dated', 'indefinite', 'none') NOT NULL DEFAULT 'indefinite',
     ADD COLUMN effect_start DATETIME NULL,
     ADD COLUMN effect_end DATETIME NULL,
     ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
 ```
 
-Indefinite memos stay in effect while active. Dated memos are in effect from their start through their end, inclusive. Use the admin dashboard to deactivate an indefinite memo without deleting it.
+Indefinite memos stay in effect while active. Dated memos are in effect from their start through their end, inclusive. `None` memos remain visible but never affect the student status banner or card outline. Use the admin dashboard to deactivate an indefinite memo without deleting it.
+
+If you already applied the earlier effect-fields migration with only `dated` and `indefinite`, run this once to add the `none` option:
+
+```sql
+ALTER TABLE memos
+    MODIFY COLUMN effect_type ENUM('dated', 'indefinite', 'none') NOT NULL DEFAULT 'indefinite';
+```
+
+If your existing `memos` table does not have the description field, add it with:
+
+```sql
+ALTER TABLE memos ADD COLUMN description TEXT NULL;
+```
 
  ### 4. Test the App
 Open your browser and go to: **`localhost/OREMO`** (or whatever you named the folder). You should see the dark mode OREMO site!

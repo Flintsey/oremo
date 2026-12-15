@@ -23,6 +23,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $title = $_POST['title'] ?? '';
     $college = $_POST['target_college'] ?? 'All';
     $year = $_POST['target_year'] ?? 'All';
+    $descriptionInput = $_POST['description'] ?? '';
+    if (!is_string($descriptionInput)) {
+        $redirectWithError('Description must be text.');
+    }
+    $description = trim($descriptionInput);
     
     $file_path = null;
     $uploadedFile = $_FILES['memo_file'] ?? null;
@@ -58,10 +63,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     $admin_id = $_SESSION['admin_id'] ?? null;
-    $sql = "INSERT INTO memos (title, target_college, target_year, file_path, admin_id, effect_type, effect_start, effect_end, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)";
+    $sql = "INSERT INTO memos (title, description, target_college, target_year, file_path, admin_id, effect_type, effect_start, effect_end, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
         $title,
+        $description,
         $college,
         $year,
         $file_path,

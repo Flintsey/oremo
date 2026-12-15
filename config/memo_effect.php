@@ -3,13 +3,13 @@
 function memoEffectFieldsFromInput(array $input): array
 {
     $effectType = $input['effect_type'] ?? 'indefinite';
-    if (!is_string($effectType) || !in_array($effectType, ['indefinite', 'dated'], true)) {
+    if (!is_string($effectType) || !in_array($effectType, ['indefinite', 'dated', 'none'], true)) {
         throw new InvalidArgumentException('Choose a valid effect type.');
     }
 
-    if ($effectType === 'indefinite') {
+    if ($effectType !== 'dated') {
         return [
-            'effect_type' => 'indefinite',
+            'effect_type' => $effectType,
             'effect_start' => null,
             'effect_end' => null,
         ];

@@ -32,18 +32,24 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $title = $_POST['title'] ?? '';
     $college = $_POST['target_college'] ?? 'All';
     $year = $_POST['target_year'] ?? 'All';
+    $descriptionInput = $_POST['description'] ?? '';
     $effectTypeInput = is_string($_POST['effect_type'] ?? null) ? $_POST['effect_type'] : 'indefinite';
     $effectStartInput = is_string($_POST['effect_start'] ?? null) ? $_POST['effect_start'] : '';
     $effectEndInput = is_string($_POST['effect_end'] ?? null) ? $_POST['effect_end'] : '';
 
     try {
+        if (!is_string($descriptionInput)) {
+            throw new InvalidArgumentException('Description must be text.');
+        }
+        $description = trim($descriptionInput);
         $effect = memoEffectFieldsFromInput($_POST);
-        $sql = "UPDATE memos SET title = ?, target_college = ?, target_year = ?, effect_type = ?, effect_start = ?, effect_end = ? WHERE id = ?";
+        $sql = "UPDATE memos SET title = ?, target_college = ?, target_year = ?, description = ?, effect_type = ?, effect_start = ?, effect_end = ? WHERE id = ?";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
             $title,
             $college,
             $year,
+            $description,
             $effect['effect_type'],
             $effect['effect_start'],
             $effect['effect_end'],
@@ -94,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <label>Target Year</label>
             <select name="target_year">
                 <?php 
-                $years = ['All', '1st Year', '2nd Year', '3rd Year', '4th Year'];
+                $years = ['All', '1st Year', '2nd Year', '3rd Year', '4th Year', 'Grade 11', 'Grade 12'];
                 foreach($years as $y) {
                     $selected = (($year ?? $memo['target_year']) == $y) ? 'selected' : '';
                     echo "<option value='$y' $selected>$y</option>";
@@ -102,10 +108,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 ?>
             </select>
 
+            <label for="memo-description">Description</label>
+            <textarea id="memo-description" name="description" rows="4" placeholder="Add details students should know"><?= htmlspecialchars($description ?? $memo['description'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+
             <label for="effect-type">Effect Type</label>
             <select id="effect-type" name="effect_type">
                 <option value="indefinite" <?= $effectTypeInput === 'indefinite' ? 'selected' : '' ?>>Indefinite (until toggled off)</option>
                 <option value="dated" <?= $effectTypeInput === 'dated' ? 'selected' : '' ?>>Date Range</option>
+                <option value="none" <?= $effectTypeInput === 'none' ? 'selected' : '' ?>>None</option>
             </select>
 
             <div id="effect-date-fields" <?= $effectTypeInput === 'dated' ? '' : 'hidden' ?>>

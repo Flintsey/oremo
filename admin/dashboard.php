@@ -57,12 +57,18 @@ $memos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <option value="2nd Year">2nd Year</option>
                 <option value="3rd Year">3rd Year</option>
                 <option value="4th Year">4th Year</option>
+                <option value="Grade 11">Grade 11</option>
+                <option value="Grade 12">Grade 12</option>
             </select>
+
+            <label for="memo-description">Description</label>
+            <textarea id="memo-description" name="description" rows="4" placeholder="Add details students should know"></textarea>
 
             <label for="effect-type">Effect Type</label>
             <select id="effect-type" name="effect_type">
                 <option value="indefinite" selected>Indefinite (until toggled off)</option>
                 <option value="dated">Date Range</option>
+                <option value="none">None</option>
             </select>
 
             <div id="effect-date-fields" hidden>
@@ -100,6 +106,8 @@ $memos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <?= htmlspecialchars(date('M d, Y h:i A', strtotime($memo['effect_start'])), ENT_QUOTES, 'UTF-8') ?>
                             –
                             <?= htmlspecialchars(date('M d, Y h:i A', strtotime($memo['effect_end'])), ENT_QUOTES, 'UTF-8') ?>
+                        <?php elseif (($memo['effect_type'] ?? 'indefinite') === 'none'): ?>
+                            None
                         <?php else: ?>
                             Indefinite
                         <?php endif; ?>

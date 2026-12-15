@@ -148,6 +148,13 @@ select:focus, input:focus {
     flex-wrap: wrap;
 }
 
+.memo-description {
+    margin-top: 0.9rem;
+    color: #e0e0e0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .tag {
     background-color: #3f3f4e;
     padding: 4px 10px;

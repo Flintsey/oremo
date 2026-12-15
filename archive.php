@@ -77,6 +77,10 @@ $memos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <span class="tag"><?= htmlspecialchars($memo['target_college']) ?></span>
                             <span class="tag"><?= htmlspecialchars($memo['target_year']) ?></span>
                         </div>
+
+                        <?php if (!empty(trim($memo['description'] ?? ''))): ?>
+                            <p class="memo-description"><?= htmlspecialchars($memo['description'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <?php endif; ?>
                         
                         <?php if (!empty($memo['file_path'])): ?>
                             <a href="uploads/<?= htmlspecialchars($memo['file_path']) ?>" target="_blank" style="display: inline-block; margin-top: 10px; color: #facc15; font-weight: bold; text-decoration: none;">
