@@ -27,9 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     // Removed status from the INSERT query
-    $sql = "INSERT INTO memos (title, target_college, target_year, file_path) VALUES (?, ?, ?, ?)";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([$title, $college, $year, $file_path]);
+    $admin_id = $_SESSION['admin_id'] ?? null;
+    $sql = "INSERT INTO memos (title, target_college, target_year, file_path, admin_id) VALUES (?, ?, ?, ?, ?)";
+    $stmt->execute([$title, $college, $year, $file_path, $admin_id]);
 
     header("Location: admin/dashboard.php?success=1");
     exit();
