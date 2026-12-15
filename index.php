@@ -14,6 +14,7 @@ $memos = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OREMO - Student Feed</title>
     <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/main.js" defer></script>
 </head>
 <body>
     <nav>
@@ -90,77 +91,5 @@ $memos = $stmt->fetchAll(PDO::FETCH_ASSOC);
             🔒 Admin Login
         </a>
     </div>
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            
-            // 1. Get the elements
-            const studentCollege = document.getElementById("filter-college");
-            const studentYear = document.getElementById("filter-year");
-            const searchInput = document.getElementById("search-memos");
-            const memoCards = document.querySelectorAll(".memo-card");
-            const memoFeed = document.getElementById("memo-feed");
-
-            // 2. Create the Banner
-            const statusBanner = document.createElement("div");
-            statusBanner.id = "status-banner";
-            statusBanner.className = "status-banner";
-            statusBanner.style.display = "none";
-            memoFeed.parentNode.insertBefore(statusBanner, memoFeed);
-
-            // 3. The Filter Logic
-            function filterAndSearch() {
-                const college = studentCollege.value;
-                const year = studentYear.value;
-                const searchText = searchInput.value.toLowerCase();
-                
-                let isAffected = false;
-                let visibleCount = 0;
-
-                memoCards.forEach(card => {
-                    const cardCollege = card.getAttribute("data-college");
-                    const cardYear = card.getAttribute("data-year");
-                    // Get the title text and convert to lowercase
-                    const cardTitle = card.querySelector("h3").innerText.toLowerCase();
-
-                    // Check conditions
-                    const collegeMatch = (college === "" || cardCollege === "All" || cardCollege === college);
-                    const yearMatch = (year === "" || cardYear === "All" || cardYear === year);
-                    const searchMatch = cardTitle.includes(searchText);
-
-                    if (collegeMatch && yearMatch && searchMatch) {
-                        card.style.display = "block"; // Show
-                        visibleCount++;
-                        if (college !== "" && year !== "") {
-                            isAffected = true; 
-                        }
-                    } else {
-                        card.style.display = "none"; // Hide
-                    }
-                });
-
-                // 4. Update Banner
-                if (college === "" || year === "") {
-                    statusBanner.style.display = "none";
-                } else {
-                    statusBanner.style.display = "block";
-                    if (isAffected) {
-                        statusBanner.className = "status-banner affected";
-                        statusBanner.innerHTML = "🚨 AFFECTED<br><span style='font-size: 0.85rem; font-weight: normal;'>You have memos that apply to your profile.</span>";
-                    } else {
-                        statusBanner.className = "status-banner not-affected";
-                        statusBanner.innerHTML = "✅ NOT AFFECTED<br><span style='font-size: 0.85rem; font-weight: normal;'>No memos match your profile and search.</span>";
-                    }
-                }
-            }
-
-            // 5. Listen for changes
-            studentCollege.addEventListener("change", filterAndSearch);
-            studentYear.addEventListener("change", filterAndSearch);
-            searchInput.addEventListener("input", filterAndSearch); 
-
-            // 6. Run on page load
-            filterAndSearch();
-        });
-    </script>
 </body>
 </html>

@@ -114,8 +114,7 @@ $memos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     // 2. Checkbox Logic
                     let collegeMatch = true;
                     if (checkedColleges.length > 0) {
-                        // If some are checked, show if it matches the checkbox OR if it's for "All"
-                        collegeMatch = checkedColleges.includes(cardCollege) || cardCollege === "All";
+                        collegeMatch = checkedColleges.includes(cardCollege);
                     }
 
                     if (searchMatch && collegeMatch) {

@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function() {
     
-    const studentCollege = document.getElementById("student-college");
-    const studentYear = document.getElementById("student-year");
+    const studentCollege = document.getElementById("filter-college");
+    const studentYear = document.getElementById("filter-year");
     const searchInput = document.getElementById("search-memos");
     const memoCards = document.querySelectorAll(".memo-card");
     const memoFeed = document.getElementById("memo-feed");
@@ -29,8 +29,8 @@ document.addEventListener("DOMContentLoaded", function() {
             const cardTitle = cardTitleElement.textContent.toLowerCase().trim();
 
             // 1. Check Profile Match
-            const collegeMatch = (college === "" || cardCollege === "All" || cardCollege === college);
-            const yearMatch = (year === "" || cardYear === "All" || cardYear === year);
+            const collegeMatch = (college === "" || college === "All" || cardCollege === "All" || cardCollege === college);
+            const yearMatch = (year === "" || year === "All" || cardYear === "All" || cardYear === year);
 
             // 2. Check Search Match
             const searchMatch = cardTitle.includes(searchText);
@@ -65,13 +65,6 @@ document.addEventListener("DOMContentLoaded", function() {
     studentCollege.addEventListener("change", filterAndSearch);
     studentYear.addEventListener("change", filterAndSearch);
     searchInput.addEventListener("input", filterAndSearch); 
-
-    // Load saved profile
-    if (localStorage.getItem("oremo_college")) studentCollege.value = localStorage.getItem("oremo_college");
-    if (localStorage.getItem("oremo_year")) studentYear.value = localStorage.getItem("oremo_year");
-
-    studentCollege.addEventListener("change", () => localStorage.setItem("oremo_college", studentCollege.value));
-    studentYear.addEventListener("change", () => localStorage.setItem("oremo_year", studentYear.value));
 
     // Run once on load
     filterAndSearch();
