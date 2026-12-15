@@ -38,13 +38,26 @@ CREATE TABLE memos (
     target_college VARCHAR(100) NOT NULL,
     target_year VARCHAR(50) NOT NULL,
     file_path VARCHAR(255) NULL,
-    date_uploaded TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    admin_id INT NULL,
+    date_uploaded TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_admin
+        FOREIGN KEY (admin_id) 
+        REFERENCES admins(id) 
+        ON DELETE SET NULL
 );
 ```
 
 4. Hit the **Run (Play)** button.
+> **Note for existing databases:** If you already created the `memos` table before the relationship update, run this SQL instead:
 
-### 4. Test the App
+```sql
+ALTER TABLE memos ADD COLUMN admin_id INT NULL;
+ALTER TABLE memos ADD CONSTRAINT fk_admin
+FOREIGN KEY (admin_id) REFERENCES admins(id)
+ON DELETE SET NULL;
+```
+
+ ### 4. Test the App
 Open your browser and go to: **`localhost/OREMO`** (or whatever you named the folder). You should see the dark mode OREMO site!
 
 ---
