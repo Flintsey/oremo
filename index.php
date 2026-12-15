@@ -13,8 +13,8 @@ $memos = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OREMO - Student Feed</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <script src="assets/js/main.js" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">
+    <script src="assets/js/main.js?v=<?= filemtime(__DIR__ . '/assets/js/main.js') ?>" defer></script>
 </head>
 <body>
     <nav>
@@ -63,9 +63,18 @@ $memos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <p>No memos found.</p>
             <?php else: ?>
                 <?php foreach ($memos as $memo): ?>
+                    <?php
+                    $attachmentPath = !empty($memo['file_path']) ? basename($memo['file_path']) : '';
+                    $attachmentExtension = strtolower(pathinfo($attachmentPath, PATHINFO_EXTENSION));
+                    $attachmentUrl = $attachmentPath !== '' ? 'uploads/' . rawurlencode($attachmentPath) : '';
+                    ?>
                     <div class="memo-card" 
                          data-college="<?= htmlspecialchars($memo['target_college']) ?>" 
-                         data-year="<?= htmlspecialchars($memo['target_year']) ?>">
+                         data-year="<?= htmlspecialchars($memo['target_year']) ?>"
+                         data-effect-type="<?= htmlspecialchars($memo['effect_type'] ?? 'indefinite', ENT_QUOTES, 'UTF-8') ?>"
+                         data-effect-start="<?= htmlspecialchars(!empty($memo['effect_start']) ? str_replace(' ', 'T', $memo['effect_start']) : '', ENT_QUOTES, 'UTF-8') ?>"
+                         data-effect-end="<?= htmlspecialchars(!empty($memo['effect_end']) ? str_replace(' ', 'T', $memo['effect_end']) : '', ENT_QUOTES, 'UTF-8') ?>"
+                         data-active="<?= (int) ($memo['is_active'] ?? 1) ?>">
                         
                         <h3><?= htmlspecialchars($memo['title']) ?></h3>
                         <div class="memo-meta">
@@ -75,6 +84,16 @@ $memos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <span class="tag"><?= htmlspecialchars($memo['target_college']) ?></span>
                             <span class="tag"><?= htmlspecialchars($memo['target_year']) ?></span>
                         </div>
+
+                        <?php if ($attachmentUrl !== '' && in_array($attachmentExtension, ['jpg', 'jpeg', 'png'], true)): ?>
+                            <a class="memo-image-link" href="<?= htmlspecialchars($attachmentUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">
+                                <img class="memo-image" src="<?= htmlspecialchars($attachmentUrl, ENT_QUOTES, 'UTF-8') ?>" alt="Attached image for <?= htmlspecialchars($memo['title'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy">
+                            </a>
+                        <?php elseif ($attachmentUrl !== ''): ?>
+                            <a class="memo-file-link" href="<?= htmlspecialchars($attachmentUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">
+                                📄 View Attached File
+                            </a>
+                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
             <?php endif; ?>

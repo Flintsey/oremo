@@ -39,6 +39,10 @@ CREATE TABLE memos (
     target_year VARCHAR(50) NOT NULL,
     file_path VARCHAR(255) NULL,
     admin_id INT NULL,
+    effect_type ENUM('dated', 'indefinite') NOT NULL DEFAULT 'indefinite',
+    effect_start DATETIME NULL,
+    effect_end DATETIME NULL,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
     date_uploaded TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_admin
         FOREIGN KEY (admin_id) 
@@ -56,6 +60,18 @@ ALTER TABLE memos ADD CONSTRAINT fk_admin
 FOREIGN KEY (admin_id) REFERENCES admins(id)
 ON DELETE SET NULL;
 ```
+
+If your existing `memos` table already has `admin_id` but does not have the effect fields, run this migration once to add memo effect dates and the active toggle:
+
+```sql
+ALTER TABLE memos
+    ADD COLUMN effect_type ENUM('dated', 'indefinite') NOT NULL DEFAULT 'indefinite',
+    ADD COLUMN effect_start DATETIME NULL,
+    ADD COLUMN effect_end DATETIME NULL,
+    ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
+```
+
+Indefinite memos stay in effect while active. Dated memos are in effect from their start through their end, inclusive. Use the admin dashboard to deactivate an indefinite memo without deleting it.
 
  ### 4. Test the App
 Open your browser and go to: **`localhost/OREMO`** (or whatever you named the folder). You should see the dark mode OREMO site!
